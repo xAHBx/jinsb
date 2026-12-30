@@ -1,0 +1,68 @@
+name: Build jinsb + BHTwitterX
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feature/bhtwitter-x-compat
+    paths:
+      - "tweak_sources/BHTwitterX/**"
+      - "tools/**"
+      - "jinsb/**"
+      - "build.sh"
+      - ".github/workflows/build-bhtwitterx.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Theos
+        shell: bash
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+          echo "THEOS=$HOME/theos" >> "$GITHUB_ENV"
+
+      - name: Compile BHTwitterX into jinsb
+        shell: bash
+        run: |
+          chmod +x tools/add_tweak.sh
+          THEOS="$HOME/theos" tools/add_tweak.sh tweak_sources/BHTwitterX BHTwitterX
+
+      - name: Generate embedded source
+        shell: bash
+        run: |
+          python3 tools/make_source.py source --inline jinsb/default_source.json
+
+      - name: Build jinsb (unsigned)
+        shell: bash
+        run: |
+          xcodebuild \
+            -project jinsb.xcodeproj \
+            -scheme jinsb \
+            -configuration Debug \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO \
+            ARCHS=arm64e \
+            ONLY_ACTIVE_ARCH=NO \
+            build
+
+      - name: Package build output
+        shell: bash
+        run: |
+          cd build/Build/Products/Debug-iphoneos
+          zip -r "$GITHUB_WORKSPACE/jinsb-BHTwitterX-unsigned.zip" jinsb.app
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: jinsb-BHTwitterX-unsigned
+          path: jinsb-BHTwitterX-unsigned.zip
+          if-no-files-found: error
+          retention-days: 14
