@@ -15,10 +15,20 @@
    "sha256": "9f4486ea326665b7ba1670583677be3ee1ced0c6f8538da31133f89cd98df1f8"
   },
   {
+   "id": "com.iabdullahhb.xdiagnostics",
+   "name": "iABH X 12.55 Diagnostics",
+   "version": "0.1.0",
+   "author": "iabdullahhb",
+   "description": "Read-only runtime survey for X 12.55.",
+   "section": "Apps",
+   "app": "com.atebits.Tweetie2",
+   "file": "packages/com.iabdullahhb.xdiagnostics-0.1.0.json"
+  },
+  {
    "id": "com.iabdullahhb.youtubeadblock",
    "name": "iABH YouTube",
    "version": "0.1.16",
-   "author": "iabdullahhb; adapted from jinsb YouTube Lite and dayanch96/YTLite (GPL-3.0)",
+   "author": "iabdullahhb; adapted from jinsb YouTubeLite and dayanch96/YTLite (GPL-3.0)",
    "description": "Expanded home-feed promoted and sponsored item filtering; experimental and not device-verified.",
    "section": "Apps",
    "app": "com.google.ios.youtube",
