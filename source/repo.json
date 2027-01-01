@@ -29,12 +29,12 @@
     {
       "id": "com.iabdullahhb.tiktokadblock",
       "name": "iABH TikTok",
-      "version": "0.4",
+      "version": "0.5",
       "author": "iabdullahhb",
-      "description": "Passive data-source insertion diagnostics for TikTok 48.3.0; no feed items are removed.",
+      "description": "Expanded passive diagnostics for TikTok 48.3.0; no feed items are removed.",
       "section": "Apps",
       "app": "com.zhiliaoapp.musically",
-      "file": "packages/com.iabdullahhb.tiktokadblock-0.4.json"
+      "file": "packages/com.iabdullahhb.tiktokadblock-0.5.json"
     }
   ]
 }
