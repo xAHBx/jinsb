@@ -1,0 +1,18 @@
+{
+ "id": "com.iabdullahhb.tiktokadblock",
+ "name": "iABH TikTok",
+ "version": "0.1",
+ "author": "iabdullahhb",
+ "description": "Removes TikTok feed items marked as ads by TikTok's own model.",
+ "section": "Apps",
+ "app": "com.zhiliaoapp.musically",
+ "prefs": [
+  {
+   "key": "hide_ads",
+   "title": "Hide ads",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "// iABH TikTok ad filter for jinsb.\n// Filters feed models only; splash-ad hooks are intentionally not included.\n\nconst Model = cls(\"AWEAwemeModel\");\nif (!Model) {\n  log(\"iABH TikTok: AWEAwemeModel unavailable; filter not attached\");\n} else {\n  hook(\"AWEAwemeModel\", \"initWithDictionary:error:\", (self, orig, dictionary, error) => {\n    const built = orig(dictionary, error);\n    if (!built || !pref(\"hide_ads\")) return built;\n\n    try {\n      const selectors = [\"isAds\", \"isAd\", \"isAdItem\", \"isAdsOrPseudoAds\"];\n      for (const selector of selectors) {\n        if (built.respondsToSelector_(selector) && built[selector + \"()\"]()) {\n          log(\"iABH TikTok: removed promoted feed item\");\n          return null;\n        }\n      }\n    } catch (e) {\n      log(\"iABH TikTok: ad check error: \" + e);\n    }\n    return built;\n  });\n  log(\"iABH TikTok: feed ad filter attached\");\n}\n"
+}
