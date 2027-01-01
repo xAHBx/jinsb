@@ -29,12 +29,12 @@
     {
       "id": "com.iabdullahhb.tiktokadblock",
       "name": "iABH TikTok",
-      "version": "0.2",
+      "version": "0.3",
       "author": "iabdullahhb",
-      "description": "Diagnostic build for TikTok For You feed ad model detection on version 48.3.0; does not remove items.",
+      "description": "Expanded diagnostic build for TikTok 48.3.0 ad-model flags; does not remove feed items.",
       "section": "Apps",
       "app": "com.zhiliaoapp.musically",
-      "file": "packages/com.iabdullahhb.tiktokadblock-0.2.json"
+      "file": "packages/com.iabdullahhb.tiktokadblock-0.3.json"
     }
   ]
 }
