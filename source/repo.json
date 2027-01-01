@@ -22,8 +22,7 @@
    "description": "YouTube ad filtering and optional background playback. Experimental; not device-verified.",
    "section": "Apps",
    "app": "com.google.ios.youtube",
-   "file": "packages/com.iabdullahhb.youtubeadblock-0.1.4.json",
-   "sha256": "23b9199ea604a0ba975fe07fb1f9f825dd8eeb6910db1349dddff3bd91c6ccbc"
+   "file": "packages/com.iabdullahhb.youtubeadblock-0.1.14.json"
   }
  ]
 }
