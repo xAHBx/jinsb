@@ -1,5 +1,7 @@
 {
  "name": "iABH",
+ "author": "iabdullahhb",
+ "version": "0.1",
  "description": "iabdullahhb's multi-app tweak source.",
  "icon": "icon.png",
  "packages": [
@@ -18,7 +20,7 @@
    "id": "com.iabdullahhb.youtubeadblock",
    "name": "iABH YouTube",
    "version": "0.1.16",
-   "author": "iabdullahhb; adapted from jinsb YouTube Lite and dayanch96/YTLite (GPL-3.0)",
+   "author": "iabdullahhb",
    "description": "Expanded home-feed promoted and sponsored item filtering; experimental and not device-verified.",
    "section": "Apps",
    "app": "com.google.ios.youtube",
