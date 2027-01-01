@@ -22,7 +22,7 @@
    "description": "YouTube ad filtering and optional background playback. Hooks aligned with upstream jinsb YouTubeLite.",
    "section": "Apps",
    "app": "com.google.ios.youtube",
-   "file": "packages/com.iabdullahhb.youtubeadblock-0.1.14.json"
+   "file": "packages/com.iabdullahhb.youtubeadblock-0.1.15.json"
   }
  ]
 }
