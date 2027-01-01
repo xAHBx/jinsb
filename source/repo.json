@@ -29,12 +29,12 @@
     {
       "id": "com.iabdullahhb.tiktokadblock",
       "name": "iABH TikTok",
-      "version": "0.3",
+      "version": "0.4",
       "author": "iabdullahhb",
-      "description": "Expanded diagnostic build for TikTok 48.3.0 ad-model flags; does not remove feed items.",
+      "description": "Passive data-source insertion diagnostics for TikTok 48.3.0; no feed items are removed.",
       "section": "Apps",
       "app": "com.zhiliaoapp.musically",
-      "file": "packages/com.iabdullahhb.tiktokadblock-0.3.json"
+      "file": "packages/com.iabdullahhb.tiktokadblock-0.4.json"
     }
   ]
 }
