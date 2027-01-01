@@ -1,0 +1,18 @@
+{
+  "id": "com.iabdullahhb.tiktokadblock",
+  "name": "iABH TikTok",
+  "version": "0.3",
+  "author": "iabdullahhb",
+  "description": "Expanded diagnostic build for TikTok 48.3.0 ad-model flags. Does not remove feed items.",
+  "section": "Apps",
+  "app": "com.zhiliaoapp.musically",
+  "prefs": [
+    {
+      "key": "hide_ads",
+      "title": "Hide ads",
+      "kind": "switch",
+      "default": true
+    }
+  ],
+  "script": "// iABH TikTok 0.3 - diagnostic only; no feed items are removed.\n// Flags discovered in ASJTok 1.4.1 binary strings; runtime behavior must be verified on TikTok 48.3.0.\n\nconst Model = cls(\"AWEAwemeModel\");\nif (!Model) {\n  log(\"iABH TikTok: AWEAwemeModel NOT FOUND\");\n} else {\n  log(\"iABH TikTok: AWEAwemeModel FOUND\");\n  const initOK = Model.instancesRespondToSelector_(\"initWithDictionary:error:\");\n  log(\"iABH TikTok: initWithDictionary:error: = \" + initOK);\n  const checks = [\"isAds\", \"isAd\", \"isAdsOrPseudoAds\", \"isSoftAds\", \"isCPCAd\", \"isNoAccountAd\", \"isBiddingAdVideo\", \"isPseudoAd\", \"isContextualAd\", \"isAuthAuctionAdVideo\", \"isDouPlusVideo\"];\n  for (const name of checks) {\n    log(\"iABH TikTok: selector \" + name + \" = \" + Model.instancesRespondToSelector_(name));\n  }\n  if (initOK) {\n    let seen = 0;\n    hook(\"AWEAwemeModel\", \"initWithDictionary:error:\", (self, orig, dictionary, error) => {\n      const built = orig(dictionary, error);\n      if (!built || seen >= 24) return built;\n      seen++;\n      const values = [];\n      try { if (built.respondsToSelector_(\"isAds\")) values.push(\"isAds=\" + built.isAds()); } catch (e) { values.push(\"isAds=ERR\"); }\n      try { if (built.respondsToSelector_(\"isAd\")) values.push(\"isAd=\" + built.isAd()); } catch (e) { values.push(\"isAd=ERR\"); }\n      try { if (built.respondsToSelector_(\"isAdsOrPseudoAds\")) values.push(\"isAdsOrPseudoAds=\" + built.isAdsOrPseudoAds()); } catch (e) { values.push(\"isAdsOrPseudoAds=ERR\"); }\n      try { if (built.respondsToSelector_(\"isSoftAds\")) values.push(\"isSoftAds=\" + built.isSoftAds()); } catch (e) { values.push(\"isSoftAds=ERR\"); }\n      try { if (built.respondsToSelector_(\"isCPCAd\")) values.push(\"isCPCAd=\" + built.isCPCAd()); } catch (e) { values.push(\"isCPCAd=ERR\"); }\n      try { if (built.respondsToSelector_(\"isNoAccountAd\")) values.push(\"isNoAccountAd=\" + built.isNoAccountAd()); } catch (e) { values.push(\"isNoAccountAd=ERR\"); }\n      try { if (built.respondsToSelector_(\"isBiddingAdVideo\")) values.push(\"isBiddingAdVideo=\" + built.isBiddingAdVideo()); } catch (e) { values.push(\"isBiddingAdVideo=ERR\"); }\n      try { if (built.respondsToSelector_(\"isPseudoAd\")) values.push(\"isPseudoAd=\" + built.isPseudoAd()); } catch (e) { values.push(\"isPseudoAd=ERR\"); }\n      try { if (built.respondsToSelector_(\"isContextualAd\")) values.push(\"isContextualAd=\" + built.isContextualAd()); } catch (e) { values.push(\"isContextualAd=ERR\"); }\n      try { if (built.respondsToSelector_(\"isAuthAuctionAdVideo\")) values.push(\"isAuthAuctionAdVideo=\" + built.isAuthAuctionAdVideo()); } catch (e) { values.push(\"isAuthAuctionAdVideo=ERR\"); }\n      try { if (built.respondsToSelector_(\"isDouPlusVideo\")) values.push(\"isDouPlusVideo=\" + built.isDouPlusVideo()); } catch (e) { values.push(\"isDouPlusVideo=ERR\"); }\n      log(\"iABH TikTok: model sample \" + seen + \": \" + (values.length ? values.join(\" | \") : \"no callable ad flags\"));\n      return built;\n    });\n    log(\"iABH TikTok: expanded diagnostic hook attached\");\n  } else {\n    log(\"iABH TikTok: initializer missing; no model samples will be collected\");\n  }\n}\n"
+}
