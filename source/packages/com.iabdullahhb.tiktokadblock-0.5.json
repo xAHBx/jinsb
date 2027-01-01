@@ -1,0 +1,18 @@
+{
+  "id": "com.iabdullahhb.tiktokadblock",
+  "name": "iABH TikTok",
+  "version": "0.5",
+  "author": "iabdullahhb",
+  "description": "Expanded passive diagnostics for TikTok 48.3.0 ad flags and feed insertion paths; does not remove feed items.",
+  "section": "Apps",
+  "app": "com.zhiliaoapp.musically",
+  "prefs": [
+    {
+      "key": "hide_ads",
+      "title": "Hide ads",
+      "kind": "switch",
+      "default": true
+    }
+  ],
+  "script": "// iABH TikTok 0.5 - passive diagnostics only. No feed items are changed or removed.\nconst modelName = \"AWEAwemeModel\";\nconst flags = [\n  \"isAd\", \"isAds\", \"isSoftAds\", \"isAdsOrPseudoAds\", \"isCPCAd\",\n  \"isNoAccountAd\", \"isBiddingAdVideo\", \"isPseudoAd\", \"isContextualAd\",\n  \"isAuthAuctionAdVideo\", \"isDouPlusVideo\"\n];\nconst Model = cls(modelName);\nlog(\"iABH TikTok: AWEAwemeModel available=\" + !!Model);\nconst Controller = cls(\"AWEFeedAdController\");\nlog(\"iABH TikTok: AWEFeedAdController available=\" + !!Controller);\nif (Model && Model.instancesRespondToSelector_(\"initWithDictionary:error:\")) {\n  let count = 0;\n  hook(modelName, \"initWithDictionary:error:\", (self, orig, dictionary, error) => {\n    const obj = orig(dictionary, error);\n    if (!obj || count >= 60) return obj;\n    count++;\n    const values = [];\n    for (const flag of flags) {\n      try {\n        if (obj.respondsToSelector_(flag)) values.push(flag + \"=\" + obj[flag]());\n      } catch (_) { values.push(flag + \"=ERR\"); }\n    }\n    if (values.length) log(\"iABH TikTok: model#\" + count + \" \" + values.join(\" | \"));\n    return obj;\n  });\n  log(\"iABH TikTok: model observer attached\");\n} else {\n  log(\"iABH TikTok: model initializer unavailable\");\n}\nif (Controller && Controller.instancesRespondToSelector_(\"insertAdToDatasourceAtIndex:\")) {\n  hook(\"AWEFeedAdController\", \"insertAdToDatasourceAtIndex:\", (self, orig, index) => {\n    log(\"iABH TikTok: ad datasource insertion index=\" + index);\n    return orig(index);\n  });\n  log(\"iABH TikTok: ad insertion observer attached\");\n} else {\n  log(\"iABH TikTok: ad insertion selector unavailable\");\n}\nconst insertionSelectors = [\n  \"insertAweme:atIndex:shouldCheckAndRemoveFirstDuplicate:withCheckStartPosition:param:\",\n  \"externalInsertAweme:atIndex:param:\",\n  \"preprocessAwemes:withAwemeType:\",\n  \"awemeReceived:withAwemeType:\"\n];\nif (Model) {\n  for (const selector of insertionSelectors) {\n    try {\n      if (!Model.instancesRespondToSelector_(selector)) continue;\n      hook(modelName, selector, (self, orig, ...args) => {\n        log(\"iABH TikTok: model path \" + selector);\n        return orig(...args);\n      });\n      log(\"iABH TikTok: observer attached \" + selector);\n    } catch (e) {\n      log(\"iABH TikTok: observer failed \" + selector + \" \" + e);\n    }\n  }\n}\n"
+}
