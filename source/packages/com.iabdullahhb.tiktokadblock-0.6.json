@@ -1,0 +1,18 @@
+{
+  "id": "com.iabdullahhb.tiktokadblock",
+  "name": "iABH TikTok",
+  "version": "0.6",
+  "author": "iabdullahhb",
+  "description": "Feed-path and sponsored-content diagnostics for TikTok 48.3.0, informed by AstraTOK symbols; diagnostic-only, no feed mutation.",
+  "section": "Apps",
+  "app": "com.zhiliaoapp.musically",
+  "prefs": [
+    {
+      "key": "hide_ads",
+      "title": "Hide ads",
+      "kind": "switch",
+      "default": true
+    }
+  ],
+  "script": "// iABH TikTok 0.6 - feed-path diagnostics based on AstraTOK symbol evidence.\n// Diagnostic-only: never drops or mutates feed items.\nconst modelName = \"AWEAwemeModel\";\nconst modelFlags = [\"isAd\",\"isAds\",\"isSponsored\",\"isSoftAds\",\"isAdsOrPseudoAds\",\"isCPCAd\",\"isNoAccountAd\",\"isBiddingAdVideo\",\"isPseudoAd\",\"isContextualAd\",\"isAuthAuctionAdVideo\",\"isDouPlusVideo\"];\nconst model = cls(modelName);\nconst serviceNames = [\"TTKFeedDataService\",\"TTKFeedTableViewService\",\"TTKFeedBaseDataController\"];\nconst serviceSelectors = [\n  \"insertAweme:atIndex:\",\n  \"externalInsertAweme:atIndex:param:\",\n  \"noreload_externalInsertAweme:atIndex:shouldKeepCurrentPositionIfInsertAbove:param:\",\n  \"replaceDataSourceWithNewDataSource:param:\",\n  \"setAwemeList:\"\n];\nlog(\"iABH TikTok 0.6: model=\" + !!model);\nfunction describe(value) {\n  if (!value) return \"nil\";\n  const out = [];\n  for (const key of modelFlags) {\n    try { if (value.respondsToSelector_(key)) out.push(key + \"=\" + value[key]()); } catch (_) {}\n  }\n  return out.length ? out.join(\" | \") : \"no ad getters\";\n}\nif (model) {\n  for (const key of modelFlags) {\n    try {\n      if (!model.instancesRespondToSelector_(key)) continue;\n      hook(modelName, key, (self, orig, ...args) => {\n        const result = orig(...args);\n        if (result) log(\"iABH TikTok 0.6: FLAG \" + key + \"=true\");\n        return result;\n      });\n      log(\"iABH TikTok 0.6: getter hooked \" + key);\n    } catch (e) { log(\"iABH TikTok 0.6: getter hook failed \" + key + \" \" + e); }\n  }\n}\nfor (const className of serviceNames) {\n  const C = cls(className);\n  log(\"iABH TikTok 0.6: class \" + className + \"=\" + !!C);\n  if (!C) continue;\n  for (const selector of serviceSelectors) {\n    try {\n      if (!C.instancesRespondToSelector_(selector)) continue;\n      hook(className, selector, (self, orig, ...args) => {\n        let detail = \"\";\n        for (let i = 0; i < args.length; i++) {\n          try {\n            const value = args[i];\n            if (value && typeof value.respondsToSelector_ === \"function\") {\n              const d = describe(value);\n              if (d !== \"no ad getters\") detail += \" arg\" + i + \"{\" + d + \"}\";\n            }\n          } catch (_) {}\n        }\n        log(\"iABH TikTok 0.6: FEED \" + className + \" \" + selector + detail);\n        return orig(...args);\n      });\n      log(\"iABH TikTok 0.6: hooked \" + className + \" \" + selector);\n    } catch (e) { log(\"iABH TikTok 0.6: hook failed \" + className + \" \" + selector + \" \" + e); }\n  }\n}\n"
+}
