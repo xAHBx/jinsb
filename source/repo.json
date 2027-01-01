@@ -19,12 +19,12 @@
     {
       "id": "com.iabdullahhb.youtubeadblock",
       "name": "iABH YouTube",
-      "version": "0.1",
+      "version": "0.1.16",
       "author": "iabdullahhb",
-      "description": "Expanded home-feed promoted and sponsored item filtering; experimental and not device-verified.",
+      "description": "Expanded YouTube ad filtering and background playback controls; experimental.",
       "section": "Apps",
       "app": "com.google.ios.youtube",
-      "file": "packages/com.iabdullahhb.youtubeadblock-0.1.15.json"
+      "file": "packages/com.iabdullahhb.youtubeadblock-0.1.16.json"
     }
   ]
 }
