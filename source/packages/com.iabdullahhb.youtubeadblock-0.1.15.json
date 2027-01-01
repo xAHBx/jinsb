@@ -1,0 +1,24 @@
+{
+ "id": "com.iabdullahhb.youtubeadblock",
+ "name": "iABH YouTube",
+ "version": "0.1.15",
+ "author": "iabdullahhb; jinsb YouTubeLite upstream adaptation",
+ "description": "YouTube ad filtering and optional background playback. Hooks aligned with upstream jinsb YouTubeLite.",
+ "section": "Apps",
+ "app": "com.google.ios.youtube",
+ "prefs": [
+  {
+   "key": "hide_ads",
+   "title": "Hide ads",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "background",
+   "title": "Play in the background",
+   "kind": "switch",
+   "default": false
+  }
+ ],
+ "script": "// iABH YouTube 0.1.15\n// Uses selectors confirmed in upstream jinsb YouTubeLite. No speculative network hooks.\n\nconst groups = {\n  hide_ads: [\n    [\"YTLocalPlaybackController\", \"createAdsPlaybackCoordinator\", 0],\n    [\"YTIPlayerResponse\", \"playerAdsArray\", 0],\n    [\"YTIPlayerResponse\", \"adSlotsArray\", 0],\n    [\"YTAdElementsCellExternallyManagedSlotAdapterImpl\", \"isValidSlotType:\", 0],\n    [\"YTAdsInnerTubeContextDecoratorImpl\", \"decorateContext:serviceType:\", 0],\n    [\"YTAccountScopedAdsInnerTubeContextDecoratorImpl\", \"decorateContext:serviceType:\", 0],\n    [\"MDXSessionImpl\", \"adPlaying:\", 0]\n  ],\n  background: [\n    [\"YTIPlayabilityStatus\", \"isPlayableInBackground\", 1],\n    [\"MLVideo\", \"playableInBackground\", 1]\n  ]\n};\n\nconst switches = {};\nfor (const key in groups) {\n  switches[key] = groups[key].map(([c, sel, value]) => always(c, sel, value));\n}\n\nconst layouts = [\n  \"brand_promo\", \"brand_video_shelf\", \"brand_video_singleton\",\n  \"carousel_footered_layout\", \"carousel_headered_layout\", \"feed_ad_metadata\",\n  \"full_width_portrait_image_layout\", \"full_width_square_image_layout\",\n  \"grid_ads_image_layout\", \"landscape_image_wide_button_layout\",\n  \"product_carousel\", \"shopping_carousel\", \"shopping_item_card_list\",\n  \"statement_banner\", \"square_image_layout\", \"text_image_button_layout\",\n  \"text_search_ad\", \"video_display_full_layout\",\n  \"video_display_full_buttoned_layout\"\n];\nconst noAd = `NOT (SELF.description MATCHES \"(?s).*(${layouts.join(\"|\")}).*\")`;\nswitches.hide_ads.push(\n  filter(\"YTInnerTubeCollectionViewController\", \"addSectionsFromArray:\", 0, noAd),\n  filter(\"YTArraySectionViewModel\", \"initWithEntries:\", 0, noAd),\n  filter(\"YTArraySectionViewModel\", \"insertEntries:atIndex:\", 0, noAd)\n);\n\nhook(\"YTReelDataSource\", \"setReels:\", (self, orig, reels) => {\n  if (pref(\"hide_ads\") && reels) {\n    try {\n      const ads = reels.array().filter(r => {\n        try { return r.isAdVideo(); } catch (_) { return false; }\n      });\n      for (const ad of ads) reels.removeObject_(ad);\n      if (ads.length) log(\"iABH YouTube: Shorts ads removed: \" + ads.length);\n    } catch (e) {\n      log(\"iABH YouTube: Shorts filter error: \" + e);\n    }\n  }\n  orig(reels);\n});\n\nfunction apply() {\n  for (const key in switches) {\n    for (const turn of switches[key]) turn(!!pref(key));\n  }\n}\napply();\nonPrefs(apply);\n"
+}
