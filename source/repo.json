@@ -29,12 +29,12 @@
     {
       "id": "com.iabdullahhb.tiktokadblock",
       "name": "iABH TikTok",
-      "version": "0.5",
+      "version": "0.6",
       "author": "iabdullahhb",
-      "description": "Expanded passive diagnostics for TikTok 48.3.0; no feed items are removed.",
+      "description": "Feed-path and sponsored-content diagnostics for TikTok 48.3.0; diagnostic-only, no feed mutation.",
       "section": "Apps",
       "app": "com.zhiliaoapp.musically",
-      "file": "packages/com.iabdullahhb.tiktokadblock-0.5.json"
+      "file": "packages/com.iabdullahhb.tiktokadblock-0.6.json"
     }
   ]
 }
