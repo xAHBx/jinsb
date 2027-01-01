@@ -1,30 +1,40 @@
 {
- "name": "iABH",
- "author": "iabdullahhb",
- "version": "0.1",
- "description": "iabdullahhb's multi-app tweak source.",
- "icon": "icon.png",
- "packages": [
-  {
-   "id": "com.iabdullahhb.xadblock",
-   "name": "iABH X",
-   "version": "0.1.0",
-   "author": "iabdullahhb",
-   "description": "Promoted-post filtering for the official X app. Part of the iABH multi-app tweak source.",
-   "section": "Apps",
-   "app": "com.atebits.Tweetie2",
-   "file": "packages/com.iabdullahhb.xadblock-0.1.0.json",
-   "sha256": "9f4486ea326665b7ba1670583677be3ee1ced0c6f8538da31133f89cd98df1f8"
-  },
-  {
-   "id": "com.iabdullahhb.youtubeadblock",
-   "name": "iABH YouTube",
-   "version": "0.1",
-   "author": "iabdullahhb",
-   "description": "Expanded home-feed promoted and sponsored item filtering; experimental and not device-verified.",
-   "section": "Apps",
-   "app": "com.google.ios.youtube",
-   "file": "packages/com.iabdullahhb.youtubeadblock-0.1.15.json"
-  }
- ]
+  "name": "iABH",
+  "author": "iabdullahhb",
+  "version": "0.1",
+  "description": "iabdullahhb's multi-app tweak source.",
+  "icon": "icon.png",
+  "packages": [
+    {
+      "id": "com.iabdullahhb.xadblock",
+      "name": "iABH X",
+      "version": "0.1.0",
+      "author": "iabdullahhb",
+      "description": "Promoted-post filtering for the official X app. Part of the iABH multi-app tweak source.",
+      "section": "Apps",
+      "app": "com.atebits.Tweetie2",
+      "file": "packages/com.iabdullahhb.xadblock-0.1.0.json",
+      "sha256": "9f4486ea326665b7ba1670583677be3ee1ced0c6f8538da31133f89cd98df1f8"
+    },
+    {
+      "id": "com.iabdullahhb.youtubeadblock",
+      "name": "iABH YouTube",
+      "version": "0.1",
+      "author": "iabdullahhb",
+      "description": "Expanded home-feed promoted and sponsored item filtering; experimental and not device-verified.",
+      "section": "Apps",
+      "app": "com.google.ios.youtube",
+      "file": "packages/com.iabdullahhb.youtubeadblock-0.1.15.json"
+    },
+    {
+      "id": "com.iabdullahhb.tiktokadblock",
+      "name": "iABH TikTok",
+      "version": "0.1",
+      "author": "iabdullahhb",
+      "description": "Removes TikTok feed items marked as ads by TikTok's own model.",
+      "section": "Apps",
+      "app": "com.zhiliaoapp.musically",
+      "file": "packages/com.iabdullahhb.tiktokadblock-0.1.json"
+    }
+  ]
 }
