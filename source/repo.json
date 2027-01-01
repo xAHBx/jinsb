@@ -17,12 +17,12 @@
   {
    "id": "com.iabdullahhb.xdiagnostics",
    "name": "iABH X 12.55 Diagnostics",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "author": "iabdullahhb",
    "description": "Read-only runtime survey with full method listings for X 12.55.",
    "section": "Apps",
    "app": "com.atebits.Tweetie2",
-   "file": "packages/com.iabdullahhb.xdiagnostics-0.1.1.json"
+   "file": "packages/com.iabdullahhb.xdiagnostics-0.1.2.json"
   },
   {
    "id": "com.iabdullahhb.youtubeadblock",
