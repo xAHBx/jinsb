@@ -1,0 +1,18 @@
+{
+  "id": "com.iabdullahhb.tiktokadblock",
+  "name": "iABH TikTok",
+  "version": "0.4",
+  "author": "iabdullahhb",
+  "description": "Data-source insertion diagnostics for TikTok 48.3.0. Logs ad insertion calls without modifying feed items.",
+  "section": "Apps",
+  "app": "com.zhiliaoapp.musically",
+  "prefs": [
+    {
+      "key": "hide_ads",
+      "title": "Hide ads",
+      "kind": "switch",
+      "default": true
+    }
+  ],
+  "script": "// iABH TikTok 0.4 - passive data-source diagnostics.\n// No items are removed or modified. Target: TikTok 48.3.0.\n\nconst names = [\n  \"AWEFeedAdController\",\n  \"AWEAwemeModel\"\n];\nfor (const name of names) {\n  const C = cls(name);\n  log(\"iABH TikTok: class \" + name + \" = \" + !!C);\n}\n\nconst Model = cls(\"AWEAwemeModel\");\nif (Model) {\n  const flags = [\"isAds\", \"isAdsOrPseudoAds\", \"isSoftAds\", \"isCPCAd\", \"isNoAccountAd\", \"isBiddingAdVideo\", \"isDouPlusVideo\"];\n  let sampleCount = 0;\n  if (Model.instancesRespondToSelector_(\"initWithDictionary:error:\")) {\n    hook(\"AWEAwemeModel\", \"initWithDictionary:error:\", (self, orig, dictionary, error) => {\n      const obj = orig(dictionary, error);\n      if (!obj || sampleCount >= 40) return obj;\n      sampleCount++;\n      const values = [];\n      for (const key of flags) {\n        try {\n          if (obj.respondsToSelector_(key)) values.push(key + \"=\" + obj[key]());\n        } catch (e) { values.push(key + \"=ERR\"); }\n      }\n      log(\"iABH TikTok: model#\" + sampleCount + \" \" + values.join(\" | \"));\n      return obj;\n    });\n    log(\"iABH TikTok: model initializer observer attached\");\n  }\n}\n\nconst AdController = cls(\"AWEFeedAdController\");\nif (AdController && AdController.instancesRespondToSelector_(\"insertAdToDatasourceAtIndex:\")) {\n  hook(\"AWEFeedAdController\", \"insertAdToDatasourceAtIndex:\", (self, orig, index) => {\n    log(\"iABH TikTok: AD DATASOURCE INSERT index=\" + index);\n    return orig(index);\n  });\n  log(\"iABH TikTok: insertAdToDatasourceAtIndex observer attached\");\n} else {\n  log(\"iABH TikTok: insertAdToDatasourceAtIndex unavailable on AWEFeedAdController\");\n}\n\nif (Model && Model.instancesRespondToSelector_(\"insertAweme:atIndex:shouldCheckAndRemoveFirstDuplicate:withCheckStartPosition:param:\")) {\n  hook(\"AWEAwemeModel\", \"insertAweme:atIndex:shouldCheckAndRemoveFirstDuplicate:withCheckStartPosition:param:\", (self, orig, aweme, index, checkDuplicate, startPosition, param) => {\n    log(\"iABH TikTok: AWEME INSERT index=\" + index + \" duplicateCheck=\" + checkDuplicate);\n    return orig(aweme, index, checkDuplicate, startPosition, param);\n  });\n  log(\"iABH TikTok: insertAweme observer attached\");\n}\n"
+}
