@@ -7,15 +7,16 @@ Target environment supplied by the device owner:
 
 ## X
 
-The existing com.iabdullahhb.xadblock package is a JavaScript adaptation using TFNItemsDataViewController section-update hooks and promoted-item checks. Its selectors are not yet verified against X 12.55.
+The owner supplied runtime logs from X 12.55 on jinsb 2.6.0 / iOS 27.0.1 / arm64e. The existing com.iabdullahhb.xadblock package ran successfully and logged promoted-item removals (14 in one timeline refresh, with other runs showing 2 and 7). This confirms that its current timeline hooks are active on the target build and the filter is operational in the tested session.
 
-The new com.iabdullahhb.xdiagnostics package is deliberately read-only. It reports whether the classes and selectors referenced by the current X filter and the Albrhi reference are visible in the running app. It does not replace methods or hide content. Use its report before changing the filter: X 12.55 is newer than the Albrhi X build documented as tested (12.15), and class/selector names must not be assumed compatible.
+The detailed TFNItemsDataViewController method dump confirms these exact methods exist on X 12.55:
+- setSections:restoreScrollPosition:
+- updateSections:reconfigureItemIdentifiers:withRowAnimation:completion:
+- tableViewCellForItem:atIndexPath:
 
-After receiving a 12.55 report:
-1. Verify exact method availability and signatures.
-2. Adapt promoted-post filtering to the actual timeline data path.
-3. Add media capture/download only after confirming the media model and file URL path.
-4. Test timeline refresh, recycled cells, video viewer, quoted posts and DMs separately.
+The compact diagnostics check printed `not listed` for two selectors even though the detailed method dump lists them. Treat that compact result as a diagnostics false negative, not as evidence that the methods are absent. The four TTAStatusInline*Button classes also exist, and expose a `viewModel` property. ImmersiveCardView and ImmersiveActionsStackView were not found under those exact names. T1FleetLineHeaderController exists and exposes _t1_shouldShowFleetLine.
+
+Next X work should preserve the working promoted-post filter and use the verified runtime method list to inspect media item models and the video viewer before adding download UI. Test timeline refresh, recycled cells, quoted posts and video viewers separately; do not hook guessed media selectors.
 
 ## YouTube
 
